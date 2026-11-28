@@ -43,6 +43,7 @@ The regenerated `chinese_clean.csv` is bit-identical to the one used in the anal
 | **25** | **`25_OOF选模_全规则.py`** | **§2.4.1 OOF model selection, full lexicographic rule (recall≥0.92 → max F₂ → min missed → max specificity); 5-fold, everything redone inside each fold; threshold taken from pooled OOF predictions; never touches the test set** | `results_extra/OOF_select_1120/` + `logs/25_*.txt` |
 | **26** | **`26_重跑_表1表2_全数值.py`** | **seed-42 rerun of Tables 1–2: all values + per-model confusion matrices + AUC 95% CI (2,000 bootstrap)** | `results_rerun_1120/` + `logs/26_*.txt` |
 | **27** | **`27_导出投稿图表.py`** | **exports the submitted figures/tables (Figures 1–5 + S1; Tables 1–6, S1, S3, S4) from the archived outputs** | edit the `OUT` path at the top of the script before running |
+| **28** | **`28_归档补存_LGB五折与BrierCI.py`** | **archival supplement (§3.6.1 LightGBM five-split comparator; PUC Voting Brier 95% CI) — recomputed from archived inputs only, reproduces the manuscript values exactly** | `results_extra/R3b_lgb_5split_stability.csv` `results_extra/R9_puc_brier_ci.csv` |
 
 Shared helpers: `工具函数.py` (bootstrap CI, Brier, calibration, threshold sensitivity, benchmark) and `补充实验工具.py` (QC/feature engineering/model-grid helpers used by the supplementary scripts). Neither is run standalone.
 
@@ -57,6 +58,8 @@ Environment: Python 3.7.3, scikit-learn 1.0.2, xgboost 1.6.2, lightgbm 4.6.0, nu
 | OOF full-rule selection outputs + per-fold LASSO records | `results_extra/OOF_select_1120/` |
 | Rerun Tables 1–2 with confusion matrices and AUC CIs | `results_rerun_1120/` |
 | Run logs (timestamps, versions, seeds) | `logs/25_OOF选模_run_1120.txt`, `logs/26_重跑_run_1120.txt` |
+| LGB five-split comparator (§3.6.1) + PUC Voting Brier 95% CI (archival supplement, script 28) | `results_extra/R3b_lgb_5split_stability.csv`, `results_extra/R9_puc_brier_ci.csv` |
+| Pinned environment | `requirements.txt` |
 
 Key audited points: the soft-voting ensemble has **five** members (LR/SVM/RF/XGBoost/LightGBM) in the code and in all reported numbers; model selection follows the out-of-fold lexicographic rule of §2.4.1 implemented in `25_OOF选模_全规则.py`; the seed-42 rerun reproduces the published test-set values exactly (see `新旧对比_1120.md`).
 

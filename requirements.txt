@@ -1,0 +1,12 @@
+# Pinned analysis environment (the exact versions that produced all archived
+# outputs; verified working together on Windows / Python 3.7.3).
+# Install with: pip install -r requirements.txt
+numpy==1.21.6
+pandas==1.3.5
+scikit-learn==1.0.2
+xgboost==1.6.2
+lightgbm==4.6.0
+shap==0.42.1
+matplotlib==3.5.2
+scipy==1.7.3
+python-docx==0.8.11
