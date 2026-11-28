@@ -1,9 +1,10 @@
 # Cross-cohort evaluation of machine-learning models for prevalent diabetes identification
 
 > Release note: v1.1.0 was deleted and is superseded by v1.1.1 (the Kaggle-derived data files were removed from the repository and its history).
+> Release note v1.1.3: post-audit cleanup — MICE analysis and revision-bookkeeping scripts (7, 9, 13, 15, 17, 20–24, `results_mice/`, `results_extra/R5_pima_auc_ci.csv`) were removed to match the submitted manuscript (Table S2 is omitted), and `27_导出投稿图表.py` (submission figure/table export) was added. All numerical outputs are unchanged from v1.1.2.
 
 Analysis code and data for the manuscript:
-*Cross-cohort evaluation of machine-learning models for prevalent diabetes identification: ensemble selection, interpretability, and an empirically-documented caution regarding public clinical datasets*
+*Cross-dataset evaluation of machine-learning models for prevalent diabetes identification: ensemble selection, interpretability, and sensitivity analyses in two public datasets*
 (PEERJ submission; code–text audit dated 2026-11-20)
 
 ## 1. Data files
@@ -38,12 +39,12 @@ The regenerated `chinese_clean.csv` is bit-identical to the one used in the anal
 | 4 | `4_跨数据集迁移.py` | §3.2.4 (needs 2) | `results_transfer/` |
 | 5 | `5_数据可信度分析.py` | §3.6 / Table S1 | `results_credibility/` |
 | 6 | `6_生成论文图表.py` | Figures 1–5 (needs 2, 3) | `figures_paper/` |
-| 7 | `7_MICE敏感性分析.py` | §2.2.1 / Table S2 | `results_mice/` |
-| 8–24 | `8_…py` ~ `24_…py` | supplementary checks (R1–R8, benchmark, TRIPOD checklist, docx write-back) | `results_extra/` etc. |
+| 8, 10–12, 14, 16, 18, 19 | `8_…py`, `10_…py` ~ `19_…py` | supplementary checks (R2–R8, inference benchmark, paired differences, CIs) | `results_extra/` `results_benchmark/` etc. |
 | **25** | **`25_OOF选模_全规则.py`** | **§2.4.1 OOF model selection, full lexicographic rule (recall≥0.92 → max F₂ → min missed → max specificity); 5-fold, everything redone inside each fold; threshold taken from pooled OOF predictions; never touches the test set** | `results_extra/OOF_select_1120/` + `logs/25_*.txt` |
 | **26** | **`26_重跑_表1表2_全数值.py`** | **seed-42 rerun of Tables 1–2: all values + per-model confusion matrices + AUC 95% CI (2,000 bootstrap)** | `results_rerun_1120/` + `logs/26_*.txt` |
+| **27** | **`27_导出投稿图表.py`** | **exports the submitted figures/tables (Figures 1–5 + S1; Tables 1–6, S1, S3, S4) from the archived outputs** | edit the `OUT` path at the top of the script before running |
 
-Shared helpers: `工具函数.py` (bootstrap CI, Brier, calibration, threshold sensitivity, benchmark) and `补充实验工具.py` (QC/feature engineering/model-grid helpers used by scripts 9–26). Neither is run standalone.
+Shared helpers: `工具函数.py` (bootstrap CI, Brier, calibration, threshold sensitivity, benchmark) and `补充实验工具.py` (QC/feature engineering/model-grid helpers used by the supplementary scripts). Neither is run standalone.
 
 Environment: Python 3.7.3, scikit-learn 1.0.2, xgboost 1.6.2, lightgbm 4.6.0, numpy 1.21.6, pandas 1.3.5 (see logs for exact versions). Single fixed random seed 42 for splitting, CV, bootstrap and model randomness.
 
