@@ -1,0 +1,18 @@
+﻿section,item,value,note
+Brier CI,LR,0.0945 (0.0832–0.1062),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,SVM,0.0851 (0.0745–0.0962),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,RF,0.0754 (0.0668–0.0840),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,XGB,0.0752 (0.0650–0.0855),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,LGB,0.0690 (0.0589–0.0794),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,Voting,0.0737 (0.0644–0.0831),"2000 bootstrap, seed 42, 测试集 n=1226"
+Brier CI,Stacking,0.0795 (0.0681–0.0912),"2000 bootstrap, seed 42, 测试集 n=1226"
+DCA,阈值 0.01,model 0.2824 | treat-all 0.2824 | treat-none 0,公式 prob>t：TP=355 FP=871
+DCA,阈值 0.10,model 0.2560 | treat-all 0.2106 | treat-none 0,公式 prob>t：TP=344 FP=271
+DCA,阈值 0.20,model 0.2400 | treat-all 0.1119 | treat-none 0,公式 prob>t：TP=339 FP=179
+DCA,阈值 0.30,model 0.2262 | treat-all 0.0000 | treat-none 0,公式 prob>t：TP=333 FP=130
+DCA,阈值 0.35,model 0.2153 | treat-all 0.0000 | treat-none 0,公式 prob>t：TP=328 FP=119
+重复值敏感性-样本流,被标记记录数(>20次规则),3827 (89.0%),FPG 或 BMI 取值出现>20 次；分母 4302
+重复值敏感性-样本流,过滤组训练集,320（阳性 129）,确定性重放（种子42+训练侧IQR/中位数），交叉验证通过
+重复值敏感性-样本流,过滤组测试集,140（阳性 57）,同上；存档 n_test=140 阳性=57
+LASSO核对,折内保留特征数,"fold1=15, fold2=20, fold3=18, fold4=22, fold5=18",候选 25
+LASSO核对,外层训练集保留特征数,19/25,主分析 LASSO |coef|>0.001

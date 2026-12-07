@@ -1,0 +1,27 @@
+时间: 2026-12-05 21:18:54
+脚本: 31_无泄漏_主模型重跑.py（PUC 主分析，无泄漏预处理）
+Python 3.7.3 | sklearn 1.0.2 | numpy 1.21.6 | pandas 1.3.5 | xgb 1.6.2 | lgb 4.6.0
+SEED=42 | bootstrap n=2000 | 阈值网格 [0.1  0.15 0.2  0.25 0.3  0.35 0.4  0.45 0.5  0.55 0.6  0.65 0.7 ]
+OOF 选中模型: Stacking，OOF 阈值 0.25
+训练 3011(阳性911)→IQR后 2849(阳性814) | 测试 1291(阳性391)→IQR后 1226(阳性355)
+训练侧 IQR 删除 162(阳性97) FPG:11, BMI:31, Age:0, SBP:56, DBP:26, Chol:38
+测试侧 IQR 删除 65(阳性36) FPG:5, BMI:10, Age:0, SBP:21, DBP:7, Chol:22
+LASSO 保留 19/25 特征: Age, Gender, BMI, SBP, FPG, Tri, LDL, ALT, BUN, CCR, FFPG, smoking, drinking, family_history, Glucose_BMI, SBP_DBP_Ratio, HDL_LDL_Ratio, Metabolic_Risk, Chol_Log
+训练 7 个模型...
+  LR        AUC=0.9300 (0.9119-0.9474) Brier=0.0945 | OOFthr=0.30 R=0.901 Spec=0.786 P=0.632 F2=0.831 FN=35
+  SVM       AUC=0.9287 (0.9109-0.9460) Brier=0.0851 | OOFthr=0.10 R=0.935 Spec=0.730 P=0.586 F2=0.835 FN=23
+  RF        AUC=0.9523 (0.9388-0.9647) Brier=0.0754 | OOFthr=0.25 R=0.946 Spec=0.809 P=0.669 F2=0.874 FN=19
+  XGBoost   AUC=0.9561 (0.9437-0.9679) Brier=0.0752 | OOFthr=0.25 R=0.952 Spec=0.806 P=0.667 F2=0.877 FN=17
+  LightGBM  AUC=0.9563 (0.9431-0.9683) Brier=0.0690 | OOFthr=0.30 R=0.930 Spec=0.865 P=0.737 F2=0.883 FN=25
+  Voting    AUC=0.9554 (0.9431-0.9670) Brier=0.0737 | OOFthr=0.25 R=0.955 Spec=0.811 P=0.673 F2=0.881 FN=16
+  Stacking  AUC=0.9554 (0.9430-0.9672) Brier=0.0795 | OOFthr=0.25 R=0.946 Spec=0.827 P=0.690 F2=0.881 FN=19
+
+主模型 Stacking @ OOF 阈值 0.25: AUC=0.9554 (0.9430-0.9672) R=0.946 Spec=0.827 F2=0.881 FN=19
+Brier(主模型) 0.0795 (0.0681-0.0912)
+  已保存: figures_leakfix_1205\calibration_curve.png
+风险分级: 低风险 739人(2.6%), 中风险 91人(26.4%), 高风险 51人(41.2%), 极高风险 345人(84.3%)
+DCA 最大净获益 0.2824 @ 阈值 0.01
+
+======================================================================
+完成！主模型 Stacking：AUC=0.9554，R=0.946，FN=19。输出 results_leakfix_1205 | 图 figures_leakfix_1205 | 日志 logs\31_无泄漏主模型_run.txt
+======================================================================

@@ -1,0 +1,18 @@
+﻿stage,part,n_excluded,pos_excluded,n_after,pos_after,note
+0 原始数据,fixed,0,0,4303,1303,
+1 sentinel 4.860753→缺失（不删行）,fixed,0,0,4303,1303,转换 2748 个单元格
+"2 固定生理范围 BMI∈[10,60]/BP>0/FPG>2.8/Age≥18",fixed,1,1,4302,1302,"按列: BMI:0, SBP:0, DBP:0, FPG:1, Age:0；缺失值不因范围剔除"
+3 核心指标(FPG/BMI/Age/SBP/DBP/Chol)缺失≥3剔除,fixed,0,0,4302,1302,（缺失≥3 行数）
+4 完全重复行去重（所有列完全一致）,fixed,0,0,4302,1302,
+IQR×1.5(训练侧界限，train),iqr,162,97,2849,814,"FPG:11, BMI:31, Age:0, SBP:56, DBP:26, Chol:38"
+IQR×1.5(训练侧界限，test),iqr,65,36,1226,355,"FPG:5, BMI:10, Age:0, SBP:21, DBP:7, Chol:22"
+IQR误删检查 FPG,misdel,11,3,,,FPG≥7:0(阳性0) | BMI≥28:1(阳性1) | 高糖或高BMI:1
+IQR误删检查 BMI,misdel,31,20,,,FPG≥7:0(阳性0) | BMI≥28:31(阳性20) | 高糖或高BMI:31
+IQR误删检查 SBP,misdel,56,41,,,FPG≥7:0(阳性0) | BMI≥28:13(阳性11) | 高糖或高BMI:13
+IQR误删检查 DBP,misdel,26,17,,,FPG≥7:0(阳性0) | BMI≥28:8(阳性5) | 高糖或高BMI:8
+IQR误删检查 Chol,misdel,38,16,,,FPG≥7:0(阳性0) | BMI≥28:7(阳性1) | 高糖或高BMI:7
+IQR误删检查 FPG,misdel,5,1,,,FPG≥7:0(阳性0) | BMI≥28:2(阳性0) | 高糖或高BMI:2
+IQR误删检查 BMI,misdel,10,5,,,FPG≥7:0(阳性0) | BMI≥28:10(阳性5) | 高糖或高BMI:10
+IQR误删检查 SBP,misdel,21,15,,,FPG≥7:0(阳性0) | BMI≥28:4(阳性3) | 高糖或高BMI:4
+IQR误删检查 DBP,misdel,7,4,,,FPG≥7:0(阳性0) | BMI≥28:1(阳性1) | 高糖或高BMI:1
+IQR误删检查 Chol,misdel,22,11,,,FPG≥7:0(阳性0) | BMI≥28:4(阳性2) | 高糖或高BMI:4

@@ -2,6 +2,7 @@
 
 > Release note: v1.1.0 was deleted and is superseded by v1.1.1 (the Kaggle-derived data files were removed from the repository and its history).
 > Release note v1.1.3: post-audit cleanup — MICE analysis and revision-bookkeeping scripts (7, 9, 13, 15, 17, 20–24, `results_mice/`, `results_extra/R5_pima_auc_ci.csv`) were removed to match the submitted manuscript (Table S2 is omitted), and `27_导出投稿图表.py` (submission figure/table export) was added. All numerical outputs are unchanged from v1.1.2.
+> Release note v1.2.0: leak-free preprocessing rerun — scripts `30`–`35` and the shared module `无泄漏预处理.py` fix a preprocessing information leakage (IQR×1.5 exclusion bounds and median imputation were previously estimated on the full cohort before the train/test split; they are now estimated on the training side only and applied unchanged to the test side, per fold inside the OOF loop). PUC headline numbers are now those of `results_leakfix_1205/`: the out-of-fold full-rule selection picks the **stacking** ensemble (OOF F₂ 0.8711, threshold 0.25), test-set AUC 0.9554 (95% CI 0.9430–0.9672) on n = 1,226 (355 positive). Earlier outputs (`results_rerun_1120/` and before) are retained unchanged for sensitivity comparison; Pima results are unchanged.
 
 Analysis code and data for the manuscript:
 *Cross-dataset evaluation of machine-learning models for prevalent diabetes identification: ensemble selection, interpretability, and sensitivity analyses in two public datasets*
@@ -27,7 +28,9 @@ Consistent with the manuscript's Data Availability statement, **no Kaggle-derive
 
 The regenerated `chinese_clean.csv` is bit-identical to the one used in the analysis (same QC code path as `2_中国数据建模.py`), and `split_indices_seed42.csv` lets you confirm your split matches exactly.
 
-`results_china/` contains model outputs and outcome labels only; no predictor values from the Kaggle source are included.
+Note on the two preprocessing paths: `build_clean.py` reproduces the legacy cleaned cohort (`chinese_clean.csv`, 4,061 rows) used by scripts 1–28. The leak-free scripts 30–35 do **not** use `chinese_clean.csv`; they start from the raw `diabetes.csv` and apply `无泄漏预处理.py` (fixed physiological rules → seed-42 7:3 split → IQR bounds and medians estimated on the training side only; per-fold re-estimation inside the OOF loop). Analytic cohort 4,302 rows → training 2,849 (814 positive) / test 1,226 (355 positive).
+
+`results_china/` and `results_leakfix_1205/` contain model outputs and outcome labels only; no predictor values from the Kaggle source are included.
 
 ## 2. Main pipeline (run in order; working directory = repository root)
 
@@ -44,8 +47,14 @@ The regenerated `chinese_clean.csv` is bit-identical to the one used in the anal
 | **26** | **`26_重跑_表1表2_全数值.py`** | **seed-42 rerun of Tables 1–2: all values + per-model confusion matrices + AUC 95% CI (2,000 bootstrap)** | `results_rerun_1120/` + `logs/26_*.txt` |
 | **27** | **`27_导出投稿图表.py`** | **exports the submitted figures/tables (Figures 1–5 + S1; Tables 1–6, S1, S3, S4) from the archived outputs** | edit the `OUT` path at the top of the script before running |
 | **28** | **`28_归档补存_LGB五折与BrierCI.py`** | **archival supplement (§3.6.1 LightGBM five-split comparator; PUC Voting Brier 95% CI) — recomputed from archived inputs only, reproduces the manuscript values exactly** | `results_extra/R3b_lgb_5split_stability.csv` `results_extra/R9_puc_brier_ci.csv` |
+| **30** | **`30_无泄漏_OOF选模.py`** | **leak-free rerun of §2.4.1 OOF model selection (full lexicographic rule); preprocessing estimated per fold on training rows only** | `results_leakfix_1205/oof_*.csv` + `logs/30_*.txt` |
+| **31** | **`31_无泄漏_主模型重跑.py`** | **leak-free rerun of Tables 1–2 seven-model evaluation (per-model OOF thresholds, AUC 95% CI, Brier)** | `results_leakfix_1205/table2_puc_full.csv` + `logs/31_*.txt` |
+| **32** | **`32_无泄漏_补充分析.py`** | **leak-free rerun of sensitivity analyses (glucose-excluded, repeated values, five-split stability, transportability, ablation, DCA, risk stratification, SHAP)** | `results_leakfix_1205/` + `logs/32_*.txt` |
+| **33** | **`33_无泄漏_汇总导出.py`** | **aggregates all leak-free rerun results (sample flow, seven models, sensitivities) into one summary** | `results_leakfix_1205/汇总_结果汇总.csv` + `logs/33_*.txt` |
+| **34** | **`34_无泄漏_图表补齐.py`** | **generates the leak-free figures (Figures 1–5 + S1: ROC, ablation, threshold curve, DCA, SHAP, exclusion flow)** | `figures_leakfix_1205/` |
+| **35** | **`35_改稿回填_统计复算.py`** | **statistical recomputation from archived predictions only (no model fitting): Brier 95% CIs, specified-threshold DCA net benefit, sample-flow cross-checks** | `results_leakfix_1205/复算统计量.csv` |
 
-Shared helpers: `工具函数.py` (bootstrap CI, Brier, calibration, threshold sensitivity, benchmark) and `补充实验工具.py` (QC/feature engineering/model-grid helpers used by the supplementary scripts). Neither is run standalone.
+Shared helpers: `工具函数.py` (bootstrap CI, Brier, calibration, threshold sensitivity, benchmark) and `补充实验工具.py` (QC/feature engineering/model-grid helpers used by the supplementary scripts). Neither is run standalone. `无泄漏预处理.py` (leak-free preprocessing: fixed rules, training-side IQR/median estimation, fold-level refit) is likewise a module, called by scripts 30–35.
 
 Environment: Python 3.7.3, scikit-learn 1.0.2, xgboost 1.6.2, lightgbm 4.6.0, numpy 1.21.6, pandas 1.3.5 (see logs for exact versions). Single fixed random seed 42 for splitting, CV, bootstrap and model randomness.
 
@@ -57,6 +66,9 @@ Environment: Python 3.7.3, scikit-learn 1.0.2, xgboost 1.6.2, lightgbm 4.6.0, nu
 | Old-vs-new results comparison | `新旧对比_1120.md` |
 | OOF full-rule selection outputs + per-fold LASSO records | `results_extra/OOF_select_1120/` |
 | Rerun Tables 1–2 with confusion matrices and AUC CIs | `results_rerun_1120/` |
+| **Leak-free rerun (2026-12-05): all PUC outputs under training-side-only preprocessing** | **`results_leakfix_1205/`** |
+| **Leak-free rerun figures (Figures 1–5 + S1) and run logs** | **`figures_leakfix_1205/`, `logs/30_*.txt`–`logs/33_*.txt`** |
+| **Statistical recomputation from archived predictions (Brier CIs, DCA net benefit)** | **`results_leakfix_1205/复算统计量.csv`** |
 | Run logs (timestamps, versions, seeds) | `logs/25_OOF选模_run_1120.txt`, `logs/26_重跑_run_1120.txt` |
 | LGB five-split comparator (§3.6.1) + PUC Voting Brier 95% CI (archival supplement, script 28) | `results_extra/R3b_lgb_5split_stability.csv`, `results_extra/R9_puc_brier_ci.csv` |
 | Pinned environment | `requirements.txt` |

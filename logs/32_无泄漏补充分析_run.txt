@@ -1,0 +1,41 @@
+时间: 2026-12-05 21:20:11
+脚本: 32_无泄漏_补充分析.py
+OOF 选中 Stacking，OOF 阈值 0.25（exploratory 固定阈值 0.35 仅作敏感性对照）
+XGB OOF 阈值 0.25
+
+===== A. 去葡萄糖敏感性（R2）=====
+  PUC Voting: AUC=0.8980 (0.879-0.916) F2thr=0.35 F2=0.8245 FN=30 | @OOFthr F2=0.8245 FN=24
+  PUC XGB: AUC=0.8939 (0.874-0.912) F2thr=0.15 F2=0.8027 FN=32
+  Pima XGB 行沿用旧值（Pima 独立流程未重跑）: AUC=0.7628
+
+===== B. 消融实验（固定超参 Voting）=====
+  A: 完整方案(特征工程+LASSO): 特征 19 | AUC@OOFthr=0.957 R=0.921 miss=7.9% | AUC@0.35=0.957
+  B: 无特征工程(原始+LASSO): 特征 13 | AUC@OOFthr=0.956 R=0.910 miss=9.0% | AUC@0.35=0.956
+  C: 无LASSO(特征工程+全特征): 特征 25 | AUC@OOFthr=0.958 R=0.915 miss=8.5% | AUC@0.35=0.958
+  D: 基线(原始+全特征): 特征 17 | AUC@OOFthr=0.957 R=0.915 miss=8.5% | AUC@0.35=0.957
+
+===== C. 双向跨队列迁移 =====
+PUC 训练 2849 / 测试 1226；Pima 训练 537 / 测试 231
+               experiment  n_eval    AUC      AUC_CI  Brier  Recall@main  Recall@exploratory_0.35
+        A: Pima训练->PUC测试集    1226 0.6570 0.625-0.689 0.2277       0.2676                   0.2056
+    A0(对照): PUC训练->PUC测试集    1226 0.8720 0.851-0.895 0.1333       0.8507                   0.8282
+A-full(补充): Pima训练->PUC全量    4075 0.6798 0.663-0.696 0.2194       0.2874                   0.2395
+        B: PUC训练->Pima测试集     231 0.7735 0.714-0.830 0.1988       0.8519                   0.7654
+  B0(对照): Pima训练->Pima测试集     231 0.8293 0.773-0.883 0.1625       0.9383                   0.8395
+A 相对 A0 的 AUC 损失 = 0.215
+
+===== D. 重复值敏感性（可疑高频重复取值） =====
+可疑样本 3827 条 (89.0%)，剩余 475 条
+  [original (fixed rules + dedup, main pipeline)] n_test=1226 AUC=0.9554 R@main=0.955 FN@main=16
+  [suspicious repeated values removed] n_test=140 AUC=0.9262 R@main=0.947 FN@main=3
+AUC 下降 0.029；召回率下降 0.7 pp（阈值 0.25）
+
+===== E. Voting 五次随机切分稳定性（种子 0~4） =====
+  seed=0 test AUC=0.9590 R@main=0.952 FN=17
+  seed=1 test AUC=0.9543 R@main=0.933 FN=24
+  seed=2 test AUC=0.9589 R@main=0.955 FN=16
+  seed=3 test AUC=0.9610 R@main=0.968 FN=11
+  seed=4 test AUC=0.9561 R@main=0.939 FN=21
+五次切分 test AUC: 0.9579 ± 0.0026 (0.9543~0.9610)
+
+完成。输出目录 results_leakfix_1205 | 日志 logs\32_无泄漏补充分析_run.txt

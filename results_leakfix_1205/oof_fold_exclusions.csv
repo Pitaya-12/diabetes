@@ -1,0 +1,35 @@
+﻿fold,part,n_in,pos_in,n_iqr_dropped,pos_iqr_dropped,per_col
+1,train,2408,728,123,75,"FPG:8, BMI:23, Age:0, SBP:42, DBP:19, Chol:31"
+1,val,603,183,37,20,"FPG:3, BMI:8, Age:0, SBP:14, DBP:7, Chol:5"
+1,misdel_detail,,,3,0,FPG | FPG≥7:0(阳性0) BMI≥28:0(阳性0)
+1,misdel_detail,,,8,6,BMI | FPG≥7:0(阳性0) BMI≥28:8(阳性6)
+1,misdel_detail,,,14,8,SBP | FPG≥7:0(阳性0) BMI≥28:1(阳性1)
+1,misdel_detail,,,7,4,DBP | FPG≥7:0(阳性0) BMI≥28:2(阳性1)
+1,misdel_detail,,,5,2,Chol | FPG≥7:0(阳性0) BMI≥28:0(阳性0)
+2,train,2409,729,127,77,"FPG:9, BMI:23, Age:0, SBP:42, DBP:22, Chol:31"
+2,val,602,182,31,17,"FPG:2, BMI:8, Age:0, SBP:10, DBP:4, Chol:7"
+2,misdel_detail,,,2,1,FPG | FPG≥7:0(阳性0) BMI≥28:0(阳性0)
+2,misdel_detail,,,8,5,BMI | FPG≥7:0(阳性0) BMI≥28:8(阳性5)
+2,misdel_detail,,,10,7,SBP | FPG≥7:0(阳性0) BMI≥28:2(阳性2)
+2,misdel_detail,,,4,2,DBP | FPG≥7:0(阳性0) BMI≥28:2(阳性0)
+2,misdel_detail,,,7,2,Chol | FPG≥7:0(阳性0) BMI≥28:1(阳性0)
+3,train,2409,729,134,78,"FPG:11, BMI:27, Age:0, SBP:41, DBP:21, Chol:34"
+3,val,602,182,34,21,"FPG:0, BMI:9, Age:0, SBP:15, DBP:5, Chol:5"
+3,misdel_detail,,,9,4,BMI | FPG≥7:0(阳性0) BMI≥28:9(阳性4)
+3,misdel_detail,,,15,11,SBP | FPG≥7:0(阳性0) BMI≥28:3(阳性3)
+3,misdel_detail,,,5,4,DBP | FPG≥7:0(阳性0) BMI≥28:1(阳性1)
+3,misdel_detail,,,5,2,Chol | FPG≥7:0(阳性0) BMI≥28:1(阳性0)
+4,train,2409,729,130,79,"FPG:8, BMI:27, Age:0, SBP:47, DBP:20, Chol:28"
+4,val,602,182,33,19,"FPG:4, BMI:4, Age:0, SBP:8, DBP:6, Chol:11"
+4,misdel_detail,,,4,0,FPG | FPG≥7:0(阳性0) BMI≥28:0(阳性0)
+4,misdel_detail,,,4,4,BMI | FPG≥7:0(阳性0) BMI≥28:4(阳性4)
+4,misdel_detail,,,8,6,SBP | FPG≥7:0(阳性0) BMI≥28:4(阳性2)
+4,misdel_detail,,,6,4,DBP | FPG≥7:0(阳性0) BMI≥28:2(阳性2)
+4,misdel_detail,,,11,5,Chol | FPG≥7:0(阳性0) BMI≥28:3(阳性0)
+5,train,2409,729,135,80,"FPG:9, BMI:26, Age:0, SBP:47, DBP:22, Chol:31"
+5,val,602,182,28,18,"FPG:2, BMI:5, Age:0, SBP:9, DBP:4, Chol:8"
+5,misdel_detail,,,2,2,FPG | FPG≥7:0(阳性0) BMI≥28:1(阳性1)
+5,misdel_detail,,,5,1,BMI | FPG≥7:0(阳性0) BMI≥28:5(阳性1)
+5,misdel_detail,,,9,9,SBP | FPG≥7:0(阳性0) BMI≥28:3(阳性3)
+5,misdel_detail,,,4,3,DBP | FPG≥7:0(阳性0) BMI≥28:1(阳性1)
+5,misdel_detail,,,8,3,Chol | FPG≥7:0(阳性0) BMI≥28:2(阳性1)
